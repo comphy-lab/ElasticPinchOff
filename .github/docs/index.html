@@ -340,6 +340,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -430,177 +431,146 @@ window.baseDomain = "https://comphy-lab.org/ElasticPinchOff";
                                 
                 
                 <h1 id="elasticpinchoff">ElasticPinchOff</h1>
-                <p>Axisymmetric viscoelastic pinch-off simulation using
-                Basilisk.</p>
-                <h2 id="layout">Layout</h2>
-                <div class="repository-structure">
-                <ul>
-                <li><strong><a
-                href="https://basilisk.fr/">basilisk/</a></strong> -
-                Local Basilisk checkout (ignored; do not commit)</li>
-                <li><strong><a
-                href="simulationCases">simulationCases/</a></strong> -
-                Simulation entry points and generated case outputs
-                <ul>
-                <li><strong><a
-                href="simulationCases/LiquidOutThinning.c.html">LiquidOutThinning.c</a></strong>
-                - Axisymmetric viscoelastic pinch-off case</li>
-                </ul></li>
-                <li><strong><a href="src-local">src-local/</a></strong>
-                - Project-specific Basilisk extensions and runtime
-                parameter API
-                <ul>
-                <li><strong><a
-                href="src-local/parse_params.h.html">parse_params.h</a></strong>
-                - Low-level key/value parser for parameter files</li>
-                <li><strong><a
-                href="src-local/params.h.html">params.h</a></strong> -
-                Typed parameter accessors (<code>param_int</code>,
-                <code>param_double</code>, …)</li>
-                <li><strong><a
-                href="src-local/two-phaseVE.h.html">two-phaseVE.h</a></strong>
-                - Two-phase viscoelastic solver extensions</li>
-                <li><strong><a
-                href="src-local/log-conform-viscoelastic-scalar-2D.h.html">log-conform-viscoelastic-scalar-2D.h</a></strong>
-                - Log-conformation model implementation</li>
-                </ul></li>
-                <li><strong><a
-                href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github">.github/</a></strong>
-                - Documentation assets, scripts, workflows, and
-                generated site
-                <ul>
-                <li><strong><a
-                href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github/scripts">scripts/</a></strong>
-                - Docs build and local deploy scripts</li>
-                <li><strong><a
-                href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github/workflows">workflows/</a></strong>
-                - GitHub Actions workflows (Pages deploy and search
-                sync)</li>
-                <li><strong><a
-                href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github/assets">assets/</a></strong>
-                - Static CSS/JS/logos/template for the docs site</li>
-                <li><strong><a
-                href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github/docs">docs/</a></strong>
-                - Generated HTML documentation output</li>
-                </ul></li>
-                <li><strong><a
-                href="runSimulation.sh.html">runSimulation.sh</a></strong>
-                - Single-case compile/run driver</li>
-                <li><strong><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></strong>
-                - Parameter sweep driver</li>
-                <li><strong><a
-                href="default.params.html">default.params</a></strong> -
-                Base runtime parameters for single-case runs</li>
-                <li><strong><a
-                href="sweep.params.html">sweep.params</a></strong> -
-                Example sweep definition (<code>SWEEP_*</code>,
-                <code>CASE_START</code>, <code>CASE_END</code>)</li>
-                <li><strong><a
-                href="https://github.com/comphy-lab/ElasticPinchOff/blob/main/display.html">display.html</a></strong>
-                - Local visualization helper</li>
-                <li><strong><a
-                href="https://github.com/comphy-lab/ElasticPinchOff/blob/main/LICENSE">LICENSE</a></strong>
-                - Project license</li>
-                <li><strong><a href="index.html">README.md</a></strong>
-                - Project overview and usage</li>
-                </ul>
-                </div>
-                <h2 id="requirements">Requirements</h2>
-                <ul>
-                <li><a href="https://basilisk.fr/">Basilisk</a>
-                <code>qcc</code> available in <code>PATH</code></li>
-                <li>Optional for MPI runs: <code>mpicc</code>,
-                <code>mpirun</code></li>
-                <li>Optional local environment bootstrap:
-                <code>.project_config</code> in repo root</li>
-                </ul>
-                <h2 id="single-case-run">Single Case Run</h2>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runSimulation.sh default.params</span></code></pre></div></div>
-                <p>Optional:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runSimulation.sh default.params <span class="at">--mpi</span> <span class="at">--CPUs</span> 8</span></code></pre></div></div>
-                <p>The case is executed in
-                <code>simulationCases/&lt;CaseNo&gt;/</code>. The log
-                file is written as <code>c&lt;CaseNo&gt;-log</code> (for
-                example: <code>c1000-log</code>).</p>
-                <h2 id="parameter-sweep">Parameter Sweep</h2>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runParameterSweep.sh sweep.params</span></code></pre></div></div>
-                <p>Preview generated combinations only:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runParameterSweep.sh sweep.params <span class="at">--dry-run</span></span></code></pre></div></div>
-                <p><code>runParameterSweep.sh</code> reads
-                <code>SWEEP_*</code> entries, creates temporary case
-                parameter files, injects <code>CaseNo</code>, then runs
-                each case via <code>runSimulation.sh</code>.</p>
-                <h2 id="parameter-file-keys">Parameter File Keys</h2>
-                <p><code>LiquidOutThinning.c</code> currently reads
-                these keys from a <code>key=value</code> file:</p>
-                <ul>
-                <li><code>CaseNo</code></li>
-                <li><code>MAXlevel</code></li>
-                <li><code>Oh</code></li>
-                <li><code>Oha</code> (optional; defaults to
-                <code>1e-2*Oh</code> if omitted)</li>
-                <li><code>De</code></li>
-                <li><code>Ec</code></li>
-                <li><code>tmax</code></li>
-                <li><code>dtmax</code></li>
-                </ul>
-                <p>For sortable case folders, use
-                <code>CaseNo &gt;= 1000</code> (e.g., <code>1000</code>,
-                <code>1001</code>, …).</p>
-                <h2 id="documentation-website-and-ci">Documentation
-                Website and CI</h2>
-                <p>The repository includes CoMPhy’s docs/CI bundle under
-                <code>.github/</code>.</p>
-                <p>Build documentation locally:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> .github/scripts/build.sh</span></code></pre></div></div>
-                <p>Preview generated docs locally:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> .github/scripts/deploy.sh</span></code></pre></div></div>
-                <p>This project uses the committed docs model: -
-                generated site files live in <code>.github/docs/</code>,
-                - the GitHub Pages deploy workflow triggers on changes
-                to <code>.github/docs/**</code> on
-                <code>main</code>.</p>
-                <p>For GitHub Pages, set: - Settings -&gt; Pages -&gt;
-                Source: <code>GitHub Actions</code>.</p>
-                <h2 id="generated-documentation">Generated
-                Documentation</h2>
-                <h3 id="root-directory">Root Directory</h3>
-                <ul>
-                <li><a
-                href="default-in.params.html">default-in.params</a></li>
-                <li><a
-                href="default-out.params.html">default-out.params</a></li>
-                <li><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></li>
-                <li><a
-                href="runSimulation.sh.html">runSimulation.sh</a></li>
-                <li><a href="sweep.params.html">sweep.params</a></li>
-                </ul>
-                <h3 id="simulationcases">simulationCases</h3>
-                <ul>
-                <li><a
-                href="simulationCases/LiquidInThinning.c.html">simulationCases/LiquidInThinning.c</a></li>
-                <li><a
-                href="simulationCases/LiquidOutThinning.c.html">simulationCases/LiquidOutThinning.c</a></li>
-                </ul>
-                <h3 id="src-local">src-local</h3>
-                <ul>
-                <li><a
-                href="src-local/log-conform-viscoelastic-scalar-2D.h.html">src-local/log-conform-viscoelastic-scalar-2D.h</a></li>
-                <li><a
-                href="src-local/params.h.html">src-local/params.h</a></li>
-                <li><a
-                href="src-local/parse_params.h.html">src-local/parse_params.h</a></li>
-                <li><a
-                href="src-local/two-phaseVE.h.html">src-local/two-phaseVE.h</a></li>
-                </ul>
+<p>Axisymmetric viscoelastic pinch-off simulation using Basilisk.</p>
+<h2 id="layout">Layout</h2>
+<div class="repository-structure">
+<ul>
+<li><strong><a href="https://basilisk.fr/" rel="noopener noreferrer">basilisk/</a></strong> -
+Local Basilisk checkout (ignored; do not commit)</li>
+<li><strong><a href="simulationCases" rel="noopener noreferrer">simulationCases/</a></strong> -
+Simulation entry points and generated case outputs
+<ul>
+<li><strong><a href="simulationCases/LiquidOutThinning.c.html" rel="noopener noreferrer">LiquidOutThinning.c</a></strong>
+- Axisymmetric viscoelastic pinch-off case</li>
+</ul></li>
+<li><strong><a href="src-local" rel="noopener noreferrer">src-local/</a></strong> -
+Project-specific Basilisk extensions and runtime parameter API
+<ul>
+<li><strong><a href="src-local/parse_params.h.html" rel="noopener noreferrer">parse_params.h</a></strong> -
+Low-level key/value parser for parameter files</li>
+<li><strong><a href="src-local/params.h.html" rel="noopener noreferrer">params.h</a></strong> -
+Typed parameter accessors (<code>param_int</code>,
+<code>param_double</code>, …)</li>
+<li><strong><a href="src-local/two-phaseVE.h.html" rel="noopener noreferrer">two-phaseVE.h</a></strong> -
+Two-phase viscoelastic solver extensions</li>
+<li><strong><a href="src-local/log-conform-viscoelastic-scalar-2D.h.html" rel="noopener noreferrer">log-conform-viscoelastic-scalar-2D.h</a></strong>
+- Log-conformation model implementation</li>
+</ul></li>
+<li><strong><a href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github" rel="noopener noreferrer">.github/</a></strong>
+- Documentation assets, scripts, workflows, and generated site
+<ul>
+<li><strong><a href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github/scripts" rel="noopener noreferrer">scripts/</a></strong>
+- Docs build and local deploy scripts</li>
+<li><strong><a href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github/workflows" rel="noopener noreferrer">workflows/</a></strong>
+- GitHub Actions workflows (Pages deploy and search sync)</li>
+<li><strong><a href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github/assets" rel="noopener noreferrer">assets/</a></strong>
+- Static CSS/JS/logos/template for the docs site</li>
+<li><strong><a href="https://github.com/comphy-lab/ElasticPinchOff/tree/main/.github/docs" rel="noopener noreferrer">docs/</a></strong>
+- Generated HTML documentation output</li>
+</ul></li>
+<li><strong><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></strong> - Single-case
+compile/run driver</li>
+<li><strong><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></strong> -
+Parameter sweep driver</li>
+<li><strong><a href="default.params.html" rel="noopener noreferrer">default.params</a></strong> -
+Base runtime parameters for single-case runs</li>
+<li><strong><a href="sweep.params.html" rel="noopener noreferrer">sweep.params</a></strong> -
+Example sweep definition (<code>SWEEP_*</code>, <code>CASE_START</code>,
+<code>CASE_END</code>)</li>
+<li><strong><a href="https://github.com/comphy-lab/ElasticPinchOff/blob/main/display.html" rel="noopener noreferrer">display.html</a></strong>
+- Local visualization helper</li>
+<li><strong><a href="https://github.com/comphy-lab/ElasticPinchOff/blob/main/LICENSE" rel="noopener noreferrer">LICENSE</a></strong>
+- Project license</li>
+<li><strong><a href="index.html" rel="noopener noreferrer">README.md</a></strong> - Project
+overview and usage</li>
+</ul>
+</div>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><a href="https://basilisk.fr/" rel="noopener noreferrer">Basilisk</a> <code>qcc</code>
+available in <code>PATH</code></li>
+<li>Optional for MPI runs: <code>mpicc</code>, <code>mpirun</code></li>
+<li>Optional local environment bootstrap: <code>.project_config</code>
+in repo root</li>
+</ul>
+<h2 id="single-case-run">Single Case Run</h2>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runSimulation.sh default.params</span></code></pre></div></div>
+<p>Optional:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runSimulation.sh default.params <span class="at">--mpi</span> <span class="at">--CPUs</span> 8</span></code></pre></div></div>
+<p>The case is executed in <code>simulationCases/&lt;CaseNo&gt;/</code>.
+The log file is written as <code>c&lt;CaseNo&gt;-log</code> (for
+example: <code>c1000-log</code>).</p>
+<h2 id="parameter-sweep">Parameter Sweep</h2>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runParameterSweep.sh sweep.params</span></code></pre></div></div>
+<p>Preview generated combinations only:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> runParameterSweep.sh sweep.params <span class="at">--dry-run</span></span></code></pre></div></div>
+<p><code>runParameterSweep.sh</code> reads <code>SWEEP_*</code> entries,
+creates temporary case parameter files, injects <code>CaseNo</code>,
+then runs each case via <code>runSimulation.sh</code>.</p>
+<h2 id="parameter-file-keys">Parameter File Keys</h2>
+<p><code>LiquidOutThinning.c</code> currently reads these keys from a
+<code>key=value</code> file:</p>
+<ul>
+<li><code>CaseNo</code></li>
+<li><code>MAXlevel</code></li>
+<li><code>MINlevel</code> (optional; defaults to
+<code>max(6, MAXlevel - 4)</code>)</li>
+<li><code>Oh</code></li>
+<li><code>Oha</code> (optional; defaults to <code>1e-2*Oh</code> if
+omitted)</li>
+<li><code>De</code></li>
+<li><code>Ec</code></li>
+<li><code>tmax</code></li>
+<li><code>dtmax</code></li>
+</ul>
+<p>For sortable case folders, use <code>CaseNo &gt;= 1000</code> (e.g.,
+<code>1000</code>, <code>1001</code>, …).</p>
+<h2 id="documentation-website-and-ci">Documentation Website and CI</h2>
+<p>The repository includes CoMPhy’s docs/CI bundle under
+<code>.github/</code>.</p>
+<p>Build documentation locally:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> .github/scripts/build.sh</span></code></pre></div></div>
+<p>Preview generated docs locally:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="fu">bash</span> .github/scripts/deploy.sh</span></code></pre></div></div>
+<p>This project uses the committed docs model: - generated site files
+live in <code>.github/docs/</code>, - the GitHub Pages deploy workflow
+triggers on changes to <code>.github/docs/**</code> on
+<code>main</code>.</p>
+<p>For GitHub Pages, set: - Settings -&gt; Pages -&gt; Source:
+<code>GitHub Actions</code>.</p>
+<h2 id="generated-documentation">Generated Documentation</h2>
+<h3 id="root-directory">Root Directory</h3>
+<ul>
+<li><a href="default.params.html" rel="noopener noreferrer">default.params</a></li>
+<li><a href="run-all-postprocess.sh.html" rel="noopener noreferrer">run-all-postprocess.sh</a></li>
+<li><a href="runNewtonianHamilton.sbatch.html" rel="noopener noreferrer">runNewtonianHamilton.sbatch</a></li>
+<li><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></li>
+<li><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></li>
+<li><a href="runSnellius_c1030-out.sbatch.html" rel="noopener noreferrer">runSnellius_c1030-out.sbatch</a></li>
+<li><a href="runSnellius_c1031-out.sbatch.html" rel="noopener noreferrer">runSnellius_c1031-out.sbatch</a></li>
+<li><a href="sweep-in.params.html" rel="noopener noreferrer">sweep-in.params</a></li>
+<li><a href="sweep-out.params.html" rel="noopener noreferrer">sweep-out.params</a></li>
+</ul>
+<h3 id="postprocess">postProcess</h3>
+<ul>
+<li><a href="postProcess/Video-generic.py.html" rel="noopener noreferrer">postProcess/Video-generic.py</a></li>
+<li><a href="postProcess/getData-elastic.c.html" rel="noopener noreferrer">postProcess/getData-elastic.c</a></li>
+<li><a href="postProcess/getFacet.c.html" rel="noopener noreferrer">postProcess/getFacet.c</a></li>
+<li><a href="postProcess/render_one.py.html" rel="noopener noreferrer">postProcess/render_one.py</a></li>
+</ul>
+<h3 id="simulationcases">simulationCases</h3>
+<ul>
+<li><a href="simulationCases/LiquidInThinning.c.html" rel="noopener noreferrer">simulationCases/LiquidInThinning.c</a></li>
+<li><a href="simulationCases/LiquidOutThinning.c.html" rel="noopener noreferrer">simulationCases/LiquidOutThinning.c</a></li>
+</ul>
+<h3 id="src-local">src-local</h3>
+<ul>
+<li><a href="src-local/log-conform-viscoelastic-scalar-2D.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic-scalar-2D.h</a></li>
+<li><a href="src-local/params.h.html" rel="noopener noreferrer">src-local/params.h</a></li>
+<li><a href="src-local/parse_params.h.html" rel="noopener noreferrer">src-local/parse_params.h</a></li>
+<li><a href="src-local/two-phaseVE.h.html" rel="noopener noreferrer">src-local/two-phaseVE.h</a></li>
+</ul>
+
             </div>
         </main>
 
